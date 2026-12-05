@@ -15,6 +15,13 @@ const lines = [
     "doing Advent of Code.",
 ];
 
+// Shuffle in place so the order is different on every page load.
+// Walk from the end, swapping each item with a random earlier (or same) position.
+for (let k = lines.length - 1; k > 0; k--) {
+    const r = Math.floor(Math.random() * (k + 1));
+    [lines[k], lines[r]] = [lines[r], lines[k]];
+}
+
 // The <span id="typed"> element that displays the text
 const el = document.getElementById("typed");
 

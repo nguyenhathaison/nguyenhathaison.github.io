@@ -18,9 +18,33 @@
   font-size: 1.5rem;
 }
 
+/* Blinking cursor after the typed text */
+.cursor {
+  display: inline-block;
+  width: 0.08em;
+  height: 1.05em;
+  margin-left: 0.1em;
+  vertical-align: text-bottom;
+  background: currentColor; /* follows light and dark mode */
+  animation: cursor-blink 1s steps(1) infinite;
+}
 
+/* Toggle visibility every second (steps(1) makes it jump, not fade) */
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
 
-/* Socials */
+/* Hides the screen reader copy visually but keeps it readable by assistive tech */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/*--------------------------------------Socials--------------------------------------*/
 .social-links {
   justify-content: center;
   display: flex;

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8" />
+    <title>AoC 2026 Day 8</title>
+    <link rel="stylesheet" href="https://latex.vercel.app/style.css" />
+    <link rel="stylesheet" href="../../../../css/common.css" />
+    <link rel="stylesheet" href="../../../../css/animate.css" />
+    <link rel="stylesheet" href="../../../../css/dark-mode-toggle.css" />
+  </head>
+
+  <body>
+    <nav class="top-nav">
+      <a href="../../../../" class="nav-link">/home</a>
+      <a href="../../../../things" class="nav-link">/things</a>
+      <a href="../../" class="nav-link">/blog</a>
+      <a href="../../../../silly" class="nav-link">/silly</a>
+    </nav>
+
+    <p class="author animate-text">Advent of Code 2026 - Day 8</p>
+
+    <p>
+        Part 1 was fairly straightforward. I simply bruteforced.
+    </p>
+
+    <p>
+        Part 2 was not so straightforward due to the absurd length of the extended seed if bruteforced. 
+        
+        I was really struggling with what to do next until my friend Potato gave me a hint: consider where the character in the string is "copied from".
+
+        It didn't click immediately for me but I did feel something was off. After some time thinking, I contemplated about 
+        whether I could somehow, from an index, trace back to its origin (after multiple extensions). I figured this must be possible as it is determined.
+
+        First thing I had to figure was at a certain index i, what triangular row i belongs in (because N is an arithmetic progressin with a = 1 and d = 1).
+        I managed to come up with a formula for that with some help from ChatGPT (yes i'm not a prodigy):
+        <img src="../../../asset/advent-of-code/2026/day 8/day8-1.jpeg"> 
+    </p>
+
+    
+
+    <p> 
+        The flowchart to get the character of index i as below:
+        <img src="../../../asset/advent-of-code/2026/day 8/day8-2.jpeg"> 
+    </p>
+    
+    <p> 
+        Repeat the above for all index in the required password to get the answer!
+    </p>
+    
+    <p>
+        Worked example of flowchart, example find char of index 12 (12th character of extended seed):
+        <img src="../../../asset/advent-of-code/2026/day 8/day8-3.jpg"> 
+    </p>
+
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+    <script src="../../../../js/main.js"></script>
+  </body>
+</html>

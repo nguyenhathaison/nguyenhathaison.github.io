@@ -90,3 +90,8 @@ li strong {
     padding-right: 0;
   }
 }
+
+
+.writings details > *:not(summary) {
+  margin-left: 1.5rem;
+}

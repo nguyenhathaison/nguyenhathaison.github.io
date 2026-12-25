@@ -1,3 +1,17 @@
+/* Status colours, shared by the badges and the calendar */
+body {
+  --ac: #3f7d4e;
+  --stuck: #9a6700;
+  --todo: #666;
+}
+
+/* Lighter fills in dark mode, where the text on them is dark */
+body.latex-dark {
+  --ac: #8fc79a;
+  --stuck: #e0b565;
+  --todo: #a8a8a8;
+}
+
 /* Status badges for Advent of Code parts, same shape as the nav box */
 .badge {
   display: inline-block;
@@ -13,26 +27,94 @@
 }
 
 .badge-ac {
-  background: #3f7d4e;
+  background: var(--ac);
 }
 
 .badge-stuck {
-  background: #9a6700;
+  background: var(--stuck);
 }
 
 .badge-todo {
-  background: #666;
+  background: var(--todo);
 }
 
-/* Lighter fills in dark mode, where the badge text is dark */
-body.latex-dark .badge-ac {
-  background: #8fc79a;
+/* Keeps "P1"/"P2" on the same line as its badge */
+.part {
+  white-space: nowrap;
 }
 
-body.latex-dark .badge-stuck {
-  background: #e0b565;
+/* Advent calendar: 12 small tiles, 6 per row */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 2.2rem));
+  gap: 0.4rem;
+  margin-block: 0.75rem 1.25rem;
+  padding: 0.6rem 0 0;
+  list-style: none;
 }
 
-body.latex-dark .badge-todo {
-  background: #a8a8a8;
+.calendar li {
+  margin: 0;
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* Days without a post */
+span.day {
+  border: 1px solid currentColor;
+  opacity: 0.35;
+}
+
+/* Days with a post: left half shows Part 1, right half shows Part 2 */
+a.day,
+a.day:visited {
+  color: var(--body-bg-color);
+  background: linear-gradient(to right, var(--p1) 50%, var(--p2) 50%);
+  transition: transform 0.2s ease;
+}
+
+.p1-ac {
+  --p1: var(--ac);
+}
+
+.p1-stuck {
+  --p1: var(--stuck);
+}
+
+.p1-todo {
+  --p1: var(--todo);
+}
+
+.p2-ac {
+  --p2: var(--ac);
+}
+
+.p2-stuck {
+  --p2: var(--stuck);
+}
+
+.p2-todo {
+  --p2: var(--todo);
+}
+
+a.day:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.day {
+    transition: none;
+  }
+
+  a.day:hover {
+    transform: none;
+  }
 }

@@ -28,7 +28,7 @@
   height: 1.05em;
   margin-left: 0.1em;
   vertical-align: text-bottom;
-  background: currentColor; /* follows light and dark mode */
+  background: var(--accent);
   animation: cursor-blink 1s steps(1) infinite;
 }
 

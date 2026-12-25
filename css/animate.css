@@ -29,6 +29,7 @@ section.visible {
 
 .blink::after {
   content: "|";
+  color: var(--accent);
   animation: blink 1s infinite;
 }
 

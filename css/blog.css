@@ -1,0 +1,38 @@
+/* Status badges for Advent of Code parts, same shape as the nav box */
+.badge {
+  display: inline-block;
+  padding: 0 0.3rem;
+  margin-right: 0.4rem;
+  border-radius: 3px;
+  font-size: 0.8em;
+  font-style: normal;
+  line-height: 1.35;
+  white-space: nowrap;
+  vertical-align: 0.1em; /* lines the box up with the middle of the text beside it */
+  color: var(--body-bg-color);
+}
+
+.badge-ac {
+  background: #3f7d4e;
+}
+
+.badge-stuck {
+  background: #9a6700;
+}
+
+.badge-todo {
+  background: #666;
+}
+
+/* Lighter fills in dark mode, where the badge text is dark */
+body.latex-dark .badge-ac {
+  background: #8fc79a;
+}
+
+body.latex-dark .badge-stuck {
+  background: #e0b565;
+}
+
+body.latex-dark .badge-todo {
+  background: #a8a8a8;
+}

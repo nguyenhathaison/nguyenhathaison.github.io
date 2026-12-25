@@ -1,3 +1,18 @@
+/* Accent colour: same as the links (LaTeX.css), red in light mode and blue in dark mode.
+   Set on body so it picks up the dark mode value. */
+body {
+  --accent: var(--link-visited);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--body-bg-color);
+}
+
+summary::marker {
+  color: var(--accent);
+}
+
 .author {
   font-size: xx-large;
 }
@@ -71,16 +86,35 @@ li strong {
 
 .nav-link {
   display: inline-block;
-  margin: 0 0.1rem;
+  margin: 0 0.15rem;
   /* padding: 0.3rem 0.5rem; */
   text-decoration: none;
-  color: inherit;
   font-weight: 500;
-  transition: opacity 0.2s ease;
+
+  /* Small box that fills from left to right on hover; line-height sets its height */
+  padding: 0 0.2rem;
+  line-height: 1.25;
+  border-radius: 3px;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 0 100%;
+  transition: background-size 0.25s ease, color 0.25s ease;
 }
 
-.nav-link:hover {
-  opacity: 0.7;
+.nav-link,
+.nav-link:visited {
+  color: inherit;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link[aria-current] {
+  background-size: 100% 100%;
+  color: var(--body-bg-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link {
+    transition: none;
+  }
 }
 
 /* Responsive: center on mobile */

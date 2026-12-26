@@ -33,3 +33,23 @@
     right: -1rem; /* Adjust this value to push it further right */
     white-space: nowrap;
 }
+
+/* On phones, put each date on its own line so it doesn't overlap the title */
+@media (max-width: 768px) {
+  .projects .date,
+  .writings .date,
+  .program-activities .date,
+  .awards-section .date {
+    position: static;
+    display: block;
+    margin-left: 0;
+  }
+
+  /* The date already starts a new line, so the <br> after it would leave a gap */
+  .projects li > br,
+  .writings li > br,
+  .program-activities li > br,
+  .awards-section li > br {
+    display: none;
+  }
+}

@@ -54,19 +54,6 @@ li strong {
   text-decoration: none;
 }
 
-
-
-
-/* Optional: Add more space on mobile so dates don't overlap */
-@media (max-width: 768px) {
-    .article .date {
-    position: static; /* Reset to normal flow on mobile */
-    display: block;
-    margin-left: 0;
-    margin-top: 0.25rem;
-  }
-}
-
 /* Programs & Activities */
 .program-activities li {
     position: relative; /* This is required for absolute positioning to work */
